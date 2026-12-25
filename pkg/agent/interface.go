@@ -78,6 +78,19 @@ type AgentAddonOptions struct {
 	// +optional
 	HostedModeEnabled bool
 
+	// HostedClusterScopedResourcesEnabled defines whether the framework checks the owner of the cluster-scoped
+	// resources that a Hosted mode addon deploys on the hosting cluster. It has an effect only when HostedModeEnabled
+	// is set and the addon is installed in Hosted mode. If not set, will be defaulted to false.
+	//
+	// This is not ready for use: the cluster-scoped resources are only sent as read-only, and the namespaced
+	// resources of an addon that has any cluster-scoped resource are held back.
+	//
+	// Set it before any instance of the addon is created, enabling it for existing instances is not supported.
+	// A kind other than Namespace, ClusterRole and ClusterRoleBinding needs an entry in ManifestConfigs with the
+	// exact group, resource and name.
+	// +optional
+	HostedClusterScopedResourcesEnabled bool
+
 	// HostedModeInfoFunc returns whether an addon is in hosted mode, and its hosting cluster.
 	HostedModeInfoFunc func(addon *addonapiv1beta1.ManagedClusterAddOn, cluster *clusterv1.ManagedCluster) (string, string)
 
